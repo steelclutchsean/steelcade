@@ -1,0 +1,301 @@
+/* 8-Bit Mario Clone Styles */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Press Start 2P', monospace;
+    overflow: hidden;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#header {
+    display: flex;
+    justify-content: space-around;
+    width: 800px;
+    background-color: #000;
+    padding: 10px;
+    color: #fff;
+    font-size: 12px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+#coins-display::before {
+    content: "🪙";
+    margin-right: 5px;
+}
+
+#gameCanvas {
+    border: 4px solid #8b4513;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background-color: #5c94fc;
+}
+
+#controls-panel {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#controls-panel button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 10px 15px;
+    background-color: #e52521;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+#controls-panel button:hover {
+    background-color: #ff3b30;
+    transform: scale(1.05);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #1a1a2e;
+    padding: 30px;
+    border-radius: 10px;
+    border: 4px solid #e52521;
+    color: white;
+    max-width: 500px;
+    width: 90%;
+}
+
+.modal-content h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #ffd700;
+    font-size: 16px;
+}
+
+.modal-hint {
+    text-align: center;
+    font-size: 8px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.keybind-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    font-size: 10px;
+}
+
+.keybind-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    padding: 8px 12px;
+    background-color: #333;
+    color: white;
+    border: 2px solid #666;
+    cursor: pointer;
+    min-width: 180px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.keybind-btn:hover {
+    background-color: #444;
+    border-color: #888;
+}
+
+.keybind-btn.listening {
+    background-color: #e52521;
+    border-color: #ff6b6b;
+    animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 1; }
+    to { opacity: 0.6; }
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.modal-buttons button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+}
+
+#reset-keys-btn {
+    background-color: #ffa500;
+    color: #000;
+}
+
+#close-modal-btn {
+    background-color: #4caf50;
+    color: white;
+}
+
+/* Overlay Screens */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+    color: white;
+    text-align: center;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #e52521;
+    text-shadow: 4px 4px 0 #000;
+    animation: bounce 0.5s infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+.overlay .subtitle {
+    font-size: 14px;
+    color: #ffd700;
+    margin-bottom: 40px;
+}
+
+.start-menu {
+    font-size: 12px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.5; }
+}
+
+.controls-hint {
+    font-size: 10px;
+    color: #aaa;
+    margin-top: 30px;
+    line-height: 2;
+    animation: none;
+}
+
+.overlay button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    padding: 15px 30px;
+    background-color: #e52521;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-top: 20px;
+    transition: all 0.2s;
+}
+
+.overlay button:hover {
+    background-color: #ff3b30;
+    transform: scale(1.1);
+}
+
+/* Fullscreen styles */
+#game-container:fullscreen,
+#game-container:-webkit-full-screen {
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-container:fullscreen #gameCanvas,
+#game-container:-webkit-full-screen #gameCanvas {
+    width: 100vw;
+    height: auto;
+    max-height: 100vh;
+}
+
+/* Mobile responsive */
+@media (max-width: 820px) {
+    #header {
+        width: 100%;
+        font-size: 8px;
+        padding: 5px;
+    }
+
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+
+    .overlay h1 {
+        font-size: 20px;
+    }
+
+    .modal-content {
+        padding: 15px;
+    }
+
+    .keybind-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+}

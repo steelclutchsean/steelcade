@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Mario Bros - 8-Bit Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="header">
+            <div class="stat">
+                <span>MARIO</span>
+                <span id="score">000000</span>
+            </div>
+            <div class="stat">
+                <span id="coins-display">×00</span>
+            </div>
+            <div class="stat">
+                <span>WORLD</span>
+                <span id="world">1-1</span>
+            </div>
+            <div class="stat">
+                <span>TIME</span>
+                <span id="time">400</span>
+            </div>
+            <div class="stat">
+                <span>LIVES</span>
+                <span id="lives">3</span>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="480"></canvas>
+
+        <div id="controls-panel">
+            <button id="settings-btn">⚙ Key Bindings</button>
+            <button id="restart-btn">🔄 Restart</button>
+            <button id="fullscreen-btn">⛶ Fullscreen</button>
+        </div>
+    </div>
+
+    <!-- Key Bindings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <h2>Key Bindings</h2>
+            <p class="modal-hint">Click on a key to change it, then press the new key</p>
+            <div class="keybind-row">
+                <span>Move Left:</span>
+                <button class="keybind-btn" data-action="left">ArrowLeft / A</button>
+            </div>
+            <div class="keybind-row">
+                <span>Move Right:</span>
+                <button class="keybind-btn" data-action="right">ArrowRight / D</button>
+            </div>
+            <div class="keybind-row">
+                <span>Jump:</span>
+                <button class="keybind-btn" data-action="jump">Space / W / ArrowUp</button>
+            </div>
+            <div class="keybind-row">
+                <span>Run/Fire:</span>
+                <button class="keybind-btn" data-action="run">Shift / X</button>
+            </div>
+            <div class="keybind-row">
+                <span>Crouch:</span>
+                <button class="keybind-btn" data-action="crouch">ArrowDown / S</button>
+            </div>
+            <div class="modal-buttons">
+                <button id="reset-keys-btn">Reset to Default</button>
+                <button id="close-modal-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen" class="overlay hidden">
+        <h1>GAME OVER</h1>
+        <p>Score: <span id="final-score">0</span></p>
+        <button id="play-again-btn">Play Again</button>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="overlay">
+        <h1>SUPER MARIO BROS</h1>
+        <p class="subtitle">8-Bit Clone</p>
+        <div class="start-menu">
+            <p>Press SPACE or click to start</p>
+            <p class="controls-hint">
+                Move: Arrow Keys / WASD<br>
+                Jump: Space / W / Up Arrow<br>
+                Run: Shift / X
+            </p>
+        </div>
+    </div>
+
+    <!-- Level Complete Screen -->
+    <div id="level-complete-screen" class="overlay hidden">
+        <h1>LEVEL COMPLETE!</h1>
+        <p>Time Bonus: <span id="time-bonus">0</span></p>
+        <p>Press SPACE to continue</p>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
